@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventário SES/PE - Solicitações</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo-area">
+            <img src="img/logo-pe.png" alt="Logo SES/PE" class="sidebar-logo">
+        </div>
+        <nav>
+            <button id="menuEstoque"><span class="material-icons">inventory_2</span> Estoque</button>
+            <button id="menuSolicitacoes" class="active"><span class="material-icons">assignment</span> Solicitações</button>
+            <button id="menuUsuarios"><span class="material-icons">group</span> Usuários</button>
+        </nav>
+        <div class="logout-area">
+            <button id="btnLogout"><span class="material-icons">logout</span> Sair</button>
+        </div>
+    </aside>
+
+    <main class="content">
+        
+        <div class="card">
+            <h3>Registrar Nova Movimentação</h3>
+
+            <form id="movimentacaoForm">
+                
+                <div class="form-group">
+                    <label for="item">Selecionar Item</label>
+                    <select id="item" name="item" required>
+                        <option value="" disabled selected>Carregando itens...</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="origem">Local de Origem</label>
+                        <select id="origem" name="origem" required>
+                            <option value="" disabled selected>Origem</option>
+                            <option value="Almoxarifado Central">Almoxarifado Central</option>
+                            <option value="HR (Hosp. Restauração)">HR (Hosp. Restauração)</option>
+                            <option value="HGV (Hosp. Getúlio Vargas)">HGV (Hosp. Getúlio Vargas)</option>
+                            <option value="Administrativo">Setor Administrativo</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="destino">Local de Destino</label>
+                        <select id="destino" name="destino" required>
+                            <option value="" disabled selected>Destino</option>
+                            <option value="Almoxarifado Central">Almoxarifado Central</option>
+                            <option value="HR (Hosp. Restauração)">HR (Hosp. Restauração)</option>
+                            <option value="HGV (Hosp. Getúlio Vargas)">HGV (Hosp. Getúlio Vargas)</option>
+                            <option value="Administrativo">Setor Administrativo</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="status">Status Pós-Movimentação</label>
+                        <select id="status" name="status" required>
+                            <option value="" disabled selected>Selecione</option>
+                            <option value="em_uso">Em uso</option>
+                            <option value="manutencao">Manutenção</option>
+                            <option value="inativo">Inativo / Baixa</option>
+                            <option value="disponivel">Disponível</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tecnico">Técnico Responsável</label>
+                        <input type="text" id="tecnico" name="tecnico" placeholder="Ex: João Silva" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="observacoes">Observações</label>
+                    <input type="text" id="observacoes" name="observacoes" placeholder="Detalhes adicionais...">
+                </div>
+
+                <button type="submit">Registrar Movimentação</button>
+            </form>
+        </div>
+
+        <div class="workspace" style="margin-top: 30px;">
+            <div class="header-area">
+                <h2>Histórico de Movimentações</h2>
+                <p style="color: #666;">Registros recentes de saídas e transferências.</p>
+            </div>
+
+            <div class="tabela-container" style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background-color: #f1f3f5; text-align: left;">
+                            <th style="padding: 12px; border-bottom: 2px solid #ddd;">Data</th>
+                            <th style="padding: 12px; border-bottom: 2px solid #ddd;">Item</th>
+                            <th style="padding: 12px; border-bottom: 2px solid #ddd;">Origem > Destino</th>
+                            <th style="padding: 12px; border-bottom: 2px solid #ddd;">Responsável</th>
+                            <th style="padding: 12px; border-bottom: 2px solid #ddd;">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="listaHistoricoBody">
+                        </tbody>
+                </table>
+                <p id="msgSemHistorico" style="text-align: center; color: #777; margin-top: 20px; display: none;">
+                    Nenhuma movimentação registrada ainda.
+                </p>
+            </div>
+        </div>
+
+    </main>
+
+    <script type="module" src="js/controllers/RequestsController.js"></script>
+</body>
+</html>

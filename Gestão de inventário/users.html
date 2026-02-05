@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventário SES/PE - Usuários </title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+
+    <aside class="sidebar">
+    <div class="logo-area">
+        <img src="img/logo-pe.png" alt="Logo SES/PE" class="sidebar-logo">
+    </div>
+    <nav>
+            <button id="menuEstoque"><span class="material-icons">inventory_2</span> Estoque</button>
+            <button id="menuSolicitacoes"><span class="material-icons">assignment</span> Solicitações</button>
+            <button id="menuUsuarios" class="active"><span class="material-icons">group</span> Usuários</button>
+        </nav>
+        <div class="logout-area">
+            <button id="btnLogout"><span class="material-icons">logout</span> Sair</button>
+        </div>
+    </aside>
+
+    <main class="content">
+        <header class="topbar">
+            <h3>Gestão de Usuários</h3>
+            <div class="user-info">
+                Olá, <span id="userNomeDisplay">...</span> (<span id="userTipoDisplay">...</span>)
+            </div>
+        </header>
+
+        <div class="workspace">
+            <div class="header-area" style="margin-bottom: 20px;">
+                <h2>Usuários do Sistema</h2>
+                <p style="color: #666;">Lista de todos os servidores com acesso ao sistema.</p>
+            </div>
+
+            <div class="tabela-container" style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background-color: #f1f3f5; text-align: left;">
+                            <th style="padding: 12px; border-bottom: 2px solid #ddd;">Nome</th>
+                            <th style="padding: 12px; border-bottom: 2px solid #ddd;">Email</th>
+                            <th style="padding: 12px; border-bottom: 2px solid #ddd;">Tipo</th>
+                            <th style="padding: 12px; border-bottom: 2px solid #ddd;">Setor</th>
+                        </tr>
+                    </thead>
+                    <tbody id="listaUsuariosBody">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="js/controllers/UsersController.js"></script>
+</body>
+</html>
